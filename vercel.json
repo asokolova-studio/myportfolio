@@ -6032,6 +6032,19 @@
      "value": "public, max-age=31536000, immutable"
     }
    ]
+  },
+  {
+   "source": "/_blob/51f5ab50d6d40363a9f07cc3d80bc082",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/webp"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
   }
  ]
 }

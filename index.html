@@ -1988,7 +1988,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>setTimeo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* the address shows plain names (her ask, Dec 27): #product, #metal, #graphic, #playground, #contact. Inside, the page keeps its own names */
-const PUBN={design:'product',bench:'metal',sketchbook:'playground',about:'contact'},INTN=Object.fromEntries(Object.entries(PUBN).map(([a,b])=>[b,a]));
+const PUBN={design:'product',bench:'metal',sketchbook:'playground',about:'contact',start:'portfolio'},INTN=Object.fromEntries(Object.entries(PUBN).map(([a,b])=>[b,a]));
 window.__H=()=>{const h=location.hash,k=h.slice(1);return INTN[k]?'#'+INTN[k]:h};
 window.__P=h=>{const k=String(h).replace(/^#/,'');return PUBN[k]?'#'+PUBN[k]:h};
 {const pubAddr=()=>{const k=location.hash.slice(1);if(PUBN[k])history.replaceState(history.state,'','#'+PUBN[k])};pubAddr();addEventListener('hashchange',pubAddr,true)}
@@ -7072,7 +7072,8 @@ const QUESTS=[
 {id:'tipfade',page:'home',xy:[.5,.5],t:'Tab fades with the notebook',d:'Going back to the desk, the open tab keeps its point and fades out together with the rest of the notebook instead of losing it first.'},
 {id:'contacttall',page:'about',tab:'about',xy:[.5,.5],t:'Contact on tall screens',d:'On a tablet held upright or a tall window, Contact stacks the license, stickers and icons to fill the page instead of showing a short strip at the top.'},
 {id:'sunbar',page:'home',xy:[.9,.94],t:'Sliding settings bar',d:'The sun button now slides out a bar to the left with the time of day buttons and the sound switch, instead of opening a window. Sound turns on at the first tap or key once the desk has loaded, unless a visitor turned it off before.'},
-{id:'sunspin',page:'home',xy:[.95,.94],t:'Sun spins',d:'The sun button spins when pressed and, while the bar is out, turns the same cream as the bar so the two look like one piece.'}];
+{id:'sunspin',page:'home',xy:[.95,.94],t:'Sun spins',d:'The sun button spins when pressed and, while the bar is out, turns the same cream as the bar so the two look like one piece.'},
+{id:'hashportfolio',page:'home',xy:[.5,.5],t:'#portfolio',d:'Going back to the desk now shows #portfolio in the address instead of #start.'}];
 const KEY='quests-seen',get=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}};let seen=get(),track=null,open2=null,hide2=0,panelOpen=false;
 const put=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){}},left=()=>QUESTS.filter(q=>!seen.has(q.id)),stuck=q=>q.kind==='s';
 const root=el('div',{className:'quest'}),logBtn=el('button',{type:'button',className:'qlog'}),panel=el('div',{className:'qpanel',hidden:true}),cardBox=el('div',{className:'qcard',hidden:true}),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('class','qline');line.setAttribute('aria-hidden','true');line.innerHTML='<path/>';

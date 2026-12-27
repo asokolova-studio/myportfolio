@@ -5,6 +5,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Alexandra Sokolova, designer and jeweler</title>
+<meta name="description" content="Industrial designer and jeweler at RISD. Products, metalwork, graphics and play, from first sketch to prototype.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.asokolova.studio/">
+<meta property="og:title" content="Alexandra Sokolova, designer and jeweler">
+<meta property="og:description" content="Industrial designer and jeweler at RISD. Products, metalwork, graphics and play, from first sketch to prototype.">
+<meta property="og:image" content="https://www.asokolova.studio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexandra Sokolova's desk: a laptop, rotary phone, earrings on a stand, matcha and a world map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.asokolova.studio/og.jpg">
 <meta name="claude:search" content="Portfolio of Alexandra Sokolova, industrial designer and jeweler. A 3D desk opens industrial design, jewelry and metal, visual design, playground, resume and a contact page.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="site">
@@ -6689,7 +6700,7 @@ return {hook:String(d.hook||''),role:String(d.role||''),tools:String(d.tools||''
 const plain=(info,pics)=>({hook:'',role:'',tools:'',missing:[],sections:[{h:'Overview',text:info.notes,layout:pics.length>1?'grid':'hero',imgs:pics.map((_,i)=>({i,cap:''}))}]});
 const END='</scr'+'ipt>';
 function build(list){
-const head=[...document.querySelectorAll('meta[charset],meta[name=viewport],title,meta[name="claude:search"],link[href*="fonts.googleapis"],link[rel="icon"],style#site')].map(e=>e.matches('link[href*="fonts.googleapis"]')?e.outerHTML.replace(/ media="all"/,' media="print"'):e.outerHTML).join('\n');
+const head=[...document.querySelectorAll('meta[charset],meta[name=viewport],title,meta[name="claude:search"],link[href*="fonts.googleapis"],link[rel="icon"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],style#site')].map(e=>e.matches('link[href*="fonts.googleapis"]')?e.outerHTML.replace(/ media="all"/,' media="print"'):e.outerHTML).join('\n');
 return '<!doctype html>\n<html lang="en">\n<head>\n'+head+'\n</head>\n<body>\n'+SHELL+'\n<script type="application/json" id="mine">'+JSON.stringify(list).replace(/</g,'\\u003c')+END+'\n<script type="application/json" id="words">'+JSON.stringify(words).replace(/</g,'\\u003c')+END+'\n<script type="application/json" id="layout">'+JSON.stringify(layout).replace(/</g,'\\u003c')+END+'\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">'+END+'\n<script>'+SRC+END+'\n'+[...document.querySelectorAll('body>script#filter3d,body>script#fender3d,body>script#nest3d,body>script#ships3d,body>script#box3d')].map(e=>e.outerHTML).join('\n')+'\n</body>\n</html>'}
 async function save(list){const html=build(list);if(new Blob([html]).size>15e6)throw{code:'too_large'};await store.publish(html)}
 
@@ -7025,7 +7036,8 @@ const QUESTS=[
 {id:'noflash',page:'home',xy:[.5,.5],t:'No notebook flash',d:'On your own domain the notebook no longer shows for a moment before the loading screen. The page stays empty until it knows what to show.'},
 {id:'plainnames',page:'design',tab:'design',xy:[.5,.3],t:'Plain tab addresses',d:'Tab links now read #product, #metal, #graphic, #playground and #contact, so the links you send recruiters look clean. Old links still work.'},
 {id:'staricon',page:'home',xy:[.5,.5],t:'Gold star tab icon',d:'The browser tab shows a gold star, like the home star on your map.'},
-{id:'ribbonedge',page:'design',tab:'design',xy:[.2,.05],t:'Ribbon from the edge',d:'On phones the name ribbon now starts at the very edge of the screen instead of floating with a flat cut end.'}];
+{id:'ribbonedge',page:'design',tab:'design',xy:[.2,.05],t:'Ribbon from the edge',d:'On phones the name ribbon now starts at the very edge of the screen instead of floating with a flat cut end.'},
+{id:'linkpreview',page:'home',xy:[.5,.5],t:'Link preview',d:'When you send asokolova.studio in a text, LinkedIn or Slack, the preview shows your desk with a short description.'}];
 const KEY='quests-seen',get=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}};let seen=get(),track=null,open2=null,hide2=0,panelOpen=false;
 const put=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){}},left=()=>QUESTS.filter(q=>!seen.has(q.id)),stuck=q=>q.kind==='s';
 const root=el('div',{className:'quest'}),logBtn=el('button',{type:'button',className:'qlog'}),panel=el('div',{className:'qpanel',hidden:true}),cardBox=el('div',{className:'qcard',hidden:true}),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('class','qline');line.setAttribute('aria-hidden','true');line.innerHTML='<path/>';

@@ -7037,7 +7037,8 @@ const QUESTS=[
 {id:'plainnames',page:'design',tab:'design',xy:[.5,.3],t:'Plain tab addresses',d:'Tab links now read #product, #metal, #graphic, #playground and #contact, so the links you send recruiters look clean. Old links still work.'},
 {id:'staricon',page:'home',xy:[.5,.5],t:'Gold star tab icon',d:'The browser tab shows a gold star, like the home star on your map.'},
 {id:'ribbonedge',page:'design',tab:'design',xy:[.2,.05],t:'Ribbon from the edge',d:'On phones the name ribbon now starts at the very edge of the screen instead of floating with a flat cut end.'},
-{id:'linkpreview',page:'home',xy:[.5,.5],t:'Link preview',d:'When you send asokolova.studio in a text, LinkedIn or Slack, the preview shows your desk with a short description.'}];
+{id:'linkpreview',page:'home',xy:[.5,.5],t:'Link preview',d:'When you send asokolova.studio in a text, LinkedIn or Slack, the preview shows your desk with a short description.'},
+{id:'nostack',page:'design',tab:'design',xy:[.5,.3],t:'Case studies open in place',d:'Case study photos no longer jump into one long column for a second right after a case study opens, at any window size.'}];
 const KEY='quests-seen',get=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}};let seen=get(),track=null,open2=null,hide2=0,panelOpen=false;
 const put=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){}},left=()=>QUESTS.filter(q=>!seen.has(q.id)),stuck=q=>q.kind==='s';
 const root=el('div',{className:'quest'}),logBtn=el('button',{type:'button',className:'qlog'}),panel=el('div',{className:'qpanel',hidden:true}),cardBox=el('div',{className:'qcard',hidden:true}),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('class','qline');line.setAttribute('aria-hidden','true');line.innerHTML='<path/>';
@@ -7200,6 +7201,7 @@ const W=g.clientWidth,gap=parseFloat(getComputedStyle(g).columnGap)||0;if(!W||!c
 for(let r=0;r<k;r++){const n=base+(r<extra?1:0),row=cards.slice(at,at+n);at+=n;const rs=row.map(c=>ratio(c)),h=(W-gap*(n-1)-2*n)/rs.reduce((x,y)=>x+y,0);
 row.forEach((c,i)=>{c.style.flex='none';c.style.width=Math.floor(h*rs[i]*10)/10+'px';const s=c.querySelector('.shot,.media');s.style.setProperty('height','auto','important');s.style.setProperty('aspect-ratio',rs[i],'important')})}}
 for(const p of document.querySelectorAll('.cs figure:not(.l-stepper,.l-pair,.l-collage,.l-grid,.l-hero,.l-column) .pics')){const kids=[...p.children];
+/* a case study hidden for a moment (while another page is laid out ahead) keeps its rows: clearing them there left them stacked when it came back (her bug report, Dec 27) */if(!p.clientWidth)continue;
 if(kids.length<2||p.querySelector('.pinned,video')||[...p.querySelectorAll('img')].some(i=>i.naturalWidth>i.naturalHeight*3)&&!p.querySelector(['56fb425e2c03b1a000220f645471c3d5','8bf9fe69bc759107d39d7042ccd8c1f7','4f511c899a566fbac11966146acb3985','11cf5fb79bcb84bc5201a88589b8a5c1','2e564f1b966c6adefa75e70f0e0fc851','3ac1186d2314ed11b961da7bb93493ad','b6fb34303058d2acee24fe78b81bf3dd'].map(k=>'img[src$="'+k+'"]').join()))continue;p.classList.toggle('even',wide);
 kids.forEach(k=>k.style.width=k.style.marginLeft=k.style.marginRight='');if(wide)deal(p,kids)}
 for(const p of document.querySelectorAll('.cs figure.l-grid .pics')){const n=p.children.length;p.style.removeProperty('--h');p.classList.remove('pile');if(n<2||p.querySelector('.pinned')||getComputedStyle(p).display!=='flex')continue;

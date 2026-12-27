@@ -15,4 +15,7 @@ It starts at 0 on the real site and stays hidden until it works. In the Vercel p
 
 ## Notes
 - Pictures and models live in _blob/ and keep their original names, so index.html needs no changes. vercel.json gives each file its correct type.
-- Owner-only tools (Move things, the change log, comments) and saving map pins across visitors need claude.ai, so they won't work on Vercel. The rest of the site does.
+- Owner-only tools (Move things, the change log, comments) need claude.ai, so they won't work on Vercel. The rest of the site does.
+
+## Map pins
+Visitors' pins are shared with everyone through api/pins.js, using the same Upstash Redis store as the visit counter (set it up once, as above). Each device keeps a random id in its browser, so it gets one pin it can move, recolor or remove, and a reload doesn't make it a new visitor. Links are stripped from names and messages. To delete a pin, open the store's Data Browser in Upstash, open the `pins` hash and remove its row. Until the store is connected, pins are only remembered in each visitor's own browser.

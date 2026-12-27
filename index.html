@@ -4193,7 +4193,8 @@ path.style.fill=look.backgroundColor;path.style.stroke=look.borderTopColor;path.
 function growTip(){cancelAnimationFrame(tipWait);
 /* wait for the page to finish turning */
 if(leafOff||document.body.classList.contains('morph')){tipWait=requestAnimationFrame(growTip);return}
-flagTip.getAnimations().forEach(a=>a.cancel());tipOut=placeTip();flagTip.style.display=tipOut?'block':'none';
+const wasShown=flagTip.style.display==='block';flagTip.getAnimations().forEach(a=>a.cancel());tipOut=placeTip();flagTip.style.display=tipOut?'block':'none';
+/* the point grows out of the tab that just opened, with the same little bounce as the tab (her ask, Dec 27) */if(tipOut&&!wasShown&&!still())flagTip.animate([{transform:'scaleX(0)',easing:'cubic-bezier(.35,0,.25,1)'},{transform:'scaleX(1.12)',offset:.6,easing:'ease-in-out'},{transform:'scaleX(.96)',offset:.82},{transform:'scaleX(1)'}],{duration:420});
 }
 /* a copy of the point as it lies on the page now, to travel with that page */
 function flagCopy(){const c=flagTip.cloneNode(true),f=n=>parseFloat(flagTip.style[n])||0;c.at=[f('left'),f('top')];return c}
@@ -7044,7 +7045,8 @@ const QUESTS=[
 {id:'nostack',page:'design',tab:'design',xy:[.5,.3],t:'Case studies open in place',d:'Case study photos no longer jump into one long column for a second right after a case study opens, at any window size.'},
 {id:'tabsmooth',page:'design',tab:'design',xy:[.9,.3],t:'Tabs switch cleanly',d:'Switching tabs no longer leaves a stray line from the last tab, and the site no longer does slow background work right after each tab change, so the next click answers right away.'},
 {id:'tabpointfix',page:'design',tab:'design',xy:[.9,.3],t:'Tab point stays attached',d:'The closing tab no longer leaves its pointed end floating loose while the tabs switch.'},
-{id:'insertstill',page:'graphic',tab:'graphic',xy:[.5,.3],t:'Sharper insert card',d:'The Travel Diary card picture is sharper: it was a small 276 px copy, now it uses the full size frame of the animation.'}];
+{id:'insertstill',page:'graphic',tab:'graphic',xy:[.5,.3],t:'Sharper insert card',d:'The Travel Diary card picture is sharper: it was a small 276 px copy, now it uses the full size frame of the animation.'},
+{id:'tipgrow',page:'design',tab:'design',xy:[.9,.3],t:'Tab point grows',d:'The pointed end grows out of the tab that opens, with a little bounce, instead of just appearing.'}];
 const KEY='quests-seen',get=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}};let seen=get(),track=null,open2=null,hide2=0,panelOpen=false;
 const put=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){}},left=()=>QUESTS.filter(q=>!seen.has(q.id)),stuck=q=>q.kind==='s';
 const root=el('div',{className:'quest'}),logBtn=el('button',{type:'button',className:'qlog'}),panel=el('div',{className:'qpanel',hidden:true}),cardBox=el('div',{className:'qcard',hidden:true}),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('class','qline');line.setAttribute('aria-hidden','true');line.innerHTML='<path/>';

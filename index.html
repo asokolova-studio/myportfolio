@@ -1865,6 +1865,8 @@ html.lamp .hollow.baked .things a:nth-child(4) i::after{background-image:url(dat
 body:not(.up)>nav,body:not(.up)>main,body:not(.up)>footer{visibility:hidden;animation:bootshow 0s 9s forwards}@keyframes bootshow{to{visibility:visible}}
 /* phones: the name ribbon comes in from the very edge of the screen, the text stays where it was (her ask, Dec 27) */
 @media(max-width:759px){:root:root:root:root body>nav>.name{margin-left:-14px;padding-left:26px}}
+/* the open tab's point sits out the tab switch and comes back on the new tab, so no stray line is left behind */
+::view-transition-group(mtip){display:none}
 </style>
 </head>
 <body>
@@ -3945,7 +3947,7 @@ function layAhead(keys){const secs=[...sections.querySelectorAll('.sec')],was=se
 let preLayAt=0;const decoded=new Set();function preLay(){clearTimeout(preLayAt);preLayAt=setTimeout(()=>{const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
 const step=d=>{const main=document.querySelector('body>main');if(!main||!main.offsetWidth||document.body.classList.contains('desk')||document.querySelector('.turning'))return;
 const k=[...bar.querySelectorAll('.item>a')].map(a=>a.hash.slice(1)).find(k=>k!=='resume'&&k!==cur&&laidFor[k]!==innerWidth&&document.getElementById('sec-'+k));if(!k)return;
-if(d.timeRemaining()<6){idle(step);return}layAhead([k]);
+if(d.timeRemaining()<6){idle(step);return}/* pages no longer turn between tabs, so laying them out ahead (slow, and it hid the open page for a moment) is skipped; only their first pictures are readied (Dec 27) */laidFor[k]=innerWidth;
 /* and its first pictures decoded, so the copy that turns doesn't decode them all at once */
 [...document.getElementById('sec-'+k).querySelectorAll('img')].slice(0,24).forEach(i=>{const src=i.currentSrc||i.getAttribute('src');if(!src||decoded.has(src))return;decoded.add(src);const p=new Image();p.src=src;p.decode().catch(()=>{})});idle(step)};idle(step)},1500)}
 addEventListener('hashchange',preLay);addEventListener('resize',preLay);addEventListener('load',preLay);
@@ -4132,9 +4134,9 @@ const head=box.querySelector('.head');if(head){put(head.querySelector('h2,h1'),'
 [...box.querySelectorAll('.grid>*')].slice(0,16).forEach((c,i)=>put(c,'mcard'+i));
 if(page.hidden===false)[...box.querySelectorAll('.cs .pics img')].slice(0,1).forEach(i=>put(i,'mcard0'))};
 const clear=()=>{named.splice(0).forEach(e=>e.style.viewTransitionName='')};
-if(bar)bar.style.viewTransitionName='mtabs';tag();
+if(bar)bar.style.viewTransitionName='mtabs';/* the open tab's point travels with the tabs instead of leaving a ghost line behind (her bug report, Dec 27) */flagTip.style.viewTransitionName='mtip';tag();
 let vt;try{vt=document.startViewTransition(()=>{clear();change();tag()})}catch(e){clear();throughFade(change);return}
-vt.finished.finally(()=>{clear();if(bar)bar.style.viewTransitionName=''})}
+vt.finished.finally(()=>{clear();if(bar)bar.style.viewTransitionName='';flagTip.style.viewTransitionName=''})}
 function throughFade(change){const els=['main','footer'].map(t=>$('body>'+t)).filter(Boolean);
 fading.forEach(a=>a.cancel());fading=els.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}));
 const mine=fading;mine[0].finished.then(()=>{if(mine!==fading)return;change();
@@ -4201,6 +4203,7 @@ if(document.body.classList.contains('oncover')){flagTip.style.display='none';tip
 /* the point belongs to its tab, so it moves with the tab and not with the page */
 /* opening or closing a case study keeps the same tab, so its point never leaves: it just grows with it */
 const stays=tipOut&&(key===cur||key.startsWith('case-')&&(projects[key.slice(5)]||{in:[]}).in[0]===cur);
+/* the old tab's point goes the moment another tab is pressed, instead of lingering while the new one opens (her bug report, Dec 27) */if(!stays)flagTip.style.display='none';
 const go=()=>{if(turn!==tipTurn)return;flagOld=tipOut?flagCopy():null;if(flagOld){const its=[...bar.querySelectorAll('.item')];flagOld.dataset.from=its.indexOf(bar.querySelector('.item.cur'))}if(!stays){flagTip.style.display='none';tipOut=false;flagTip.getAnimations().forEach(a=>a.cancel())}swap();
 if(stays&&!leafOff){const from=performance.now(),keep=()=>{if(turn!==tipTurn)return;tipOut=placeTip();flagTip.style.display=tipOut?'block':'none';if(performance.now()-from<750)tipWait=requestAnimationFrame(keep)};keep();return}
 
@@ -7038,7 +7041,8 @@ const QUESTS=[
 {id:'staricon',page:'home',xy:[.5,.5],t:'Gold star tab icon',d:'The browser tab shows a gold star, like the home star on your map.'},
 {id:'ribbonedge',page:'design',tab:'design',xy:[.2,.05],t:'Ribbon from the edge',d:'On phones the name ribbon now starts at the very edge of the screen instead of floating with a flat cut end.'},
 {id:'linkpreview',page:'home',xy:[.5,.5],t:'Link preview',d:'When you send asokolova.studio in a text, LinkedIn or Slack, the preview shows your desk with a short description.'},
-{id:'nostack',page:'design',tab:'design',xy:[.5,.3],t:'Case studies open in place',d:'Case study photos no longer jump into one long column for a second right after a case study opens, at any window size.'}];
+{id:'nostack',page:'design',tab:'design',xy:[.5,.3],t:'Case studies open in place',d:'Case study photos no longer jump into one long column for a second right after a case study opens, at any window size.'},
+{id:'tabsmooth',page:'design',tab:'design',xy:[.9,.3],t:'Tabs switch cleanly',d:'Switching tabs no longer leaves a stray line from the last tab, and the site no longer does slow background work right after each tab change, so the next click answers right away.'}];
 const KEY='quests-seen',get=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}};let seen=get(),track=null,open2=null,hide2=0,panelOpen=false;
 const put=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){}},left=()=>QUESTS.filter(q=>!seen.has(q.id)),stuck=q=>q.kind==='s';
 const root=el('div',{className:'quest'}),logBtn=el('button',{type:'button',className:'qlog'}),panel=el('div',{className:'qpanel',hidden:true}),cardBox=el('div',{className:'qcard',hidden:true}),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('class','qline');line.setAttribute('aria-hidden','true');line.innerHTML='<path/>';

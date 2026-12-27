@@ -6045,6 +6045,45 @@
      "value": "public, max-age=31536000, immutable"
     }
    ]
+  },
+  {
+   "source": "/_blob/ab1d1adae8851f499dae36b5f7025feb",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/webp"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/783ab88a1dd8ffe2eac5b3d1ed1e11bf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/webp"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/bcff619b3478ea9d9a4da791b08cb131",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/webp"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
   }
  ]
 }

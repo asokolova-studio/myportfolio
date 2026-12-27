@@ -1,0 +1,3 @@
+// Counts visits for the Contact page. Needs an Upstash Redis store connected in Vercel (Storage tab), which adds its two settings by itself.
+export default async function handler(req,res){const url=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL,token=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN;if(!url||!token){res.status(404).json({});return}
+const r=await fetch(url+(req.method==='POST'?'/incr/visits':'/get/visits'),{headers:{Authorization:'Bearer '+token}});const j=await r.json();res.setHeader('Cache-Control','no-store');res.status(200).json({n:Number(j.result)||0})}
